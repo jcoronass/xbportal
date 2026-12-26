@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xbportal — Tu consola Xbox, estilo Portal en Windows</title>
+  <meta name="description" content="xbportal v1.0.0: aplicación todo-en-uno de Remote Play y Xbox Cloud Gaming para Windows y handhelds (ROG Ally, Legion Go). Interfaz inspirada en PS Portal, FSR WebGL2, brillo/volumen instantáneo y auto-actualizaciones por GitHub." />
+  <meta property="og:title" content="xbportal — Xbox Remote Play &amp; Cloud Gaming en Windows" />
+  <meta property="og:description" content="Interfaz limpia tipo PS Portal para Xbox Series X|S y xCloud. 1440p WebRTC, AMD FidelityFX RCAS (FSR), menú rápido y actualizaciones automáticas." />
+  <meta property="og:image" content="https://jcoronass.github.io/xbportal/xbportal.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./xbportal.png" />
+  <style>
+    :root {
+      --bg: #040806;
+      --bg-mesh-1: rgba(16, 185, 129, 0.22);
+      --bg-mesh-2: rgba(16, 124, 16, 0.26);
+      --bg-mesh-3: rgba(52, 211, 153, 0.12);
+      --surface: rgba(14, 22, 18, 0.72);
+      --surface-solid: #0c1410;
+      --surface-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(74, 222, 128, 0.28);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #4ade80;
+      --accent-dark: #107c10;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 12px;
+      --max-w: 1160px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f9f5;
+      --bg-mesh-1: rgba(16, 185, 129, 0.20);
+      --bg-mesh-2: rgba(34, 197, 94, 0.14);
+      --bg-mesh-3: rgba(16, 124, 16, 0.10);
+      --surface: rgba(255, 255, 255, 0.80);
+      --surface-solid: #ffffff;
+      --surface-soft: rgba(15, 23, 42, 0.04);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(16, 124, 16, 0.25);
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #64748b;
+      --accent: #107c10;
+      --accent-hover: #16a34a;
+      --accent-soft: rgba(16, 124, 16, 0.10);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 20px 50px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 900px 600px at 14% 6%, var(--bg-mesh-1), transparent 65%),
+        radial-gradient(ellipse 800px 560px at 86% 14%, var(--bg-mesh-2), transparent 65%),
+        radial-gradient(ellipse 820px 620px at 50% 65%, var(--bg-mesh-3), transparent 70%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Liquid Glass Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding: 0 16px;
+      margin-top: 14px;
+    }
+    .nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--accent-hover); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #107c10);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(34, 197, 94, 0.38);
+    }
+    .btn-ghost {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 22px;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .hero-icon-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 12px rgba(34, 197, 94, 0.10), 0 0 48px rgba(34, 197, 94, 0.38);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1.04rem, 1.8vw, 1.24rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 780;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 1.02rem; }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Download Box */
+    .download-box {
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .download-box h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .download-box p {
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .steps {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+    .step-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent-hover); }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .download-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a href="#top" class="brand">
+        <img src="./xbportal.png" alt="xbportal logo" />
+        <span>xbportal</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Funciones</a>
+        <a href="#updates">Auto-actualización</a>
+        <a href="#download">Descargar</a>
+        <a href="https://github.com/jcoronass/xbportal" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-ghost theme-btn" aria-label="Cambiar tema">☀</button>
+        <a href="https://github.com/jcoronass/xbportal/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">v1.4.3</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Novedad · xbportal v1.4.3 — Ajustes estilo Armoury Crate + atajo X</span>
+      </div>
+      <div class="hero-icon-wrap">
+        <img src="./xbportal.png" alt="xbportal icon" class="hero-icon" />
+      </div>
+      <h1>Tu Xbox, con la elegancia de <span>Portal</span> en Windows</h1>
+      <p>
+        Remote Play y Xbox Cloud Gaming todo-en-uno para PC y consolas portátiles Windows como ROG Ally o Legion Go.
+        Navegación completa con mando, WebRTC en 1440p, nitidez FSR por GPU y actualizaciones automáticas desde GitHub.
+      </p>
+      <div class="hero-cta">
+        <a href="https://github.com/jcoronass/xbportal/releases/download/v1.4.3/xbportal-Setup-1.4.3.exe" class="btn btn-primary">
+          Descargar instalador (.exe)
+        </a>
+        <a href="https://github.com/jcoronass/xbportal/releases" class="btn btn-ghost" target="_blank" rel="noopener">
+          Ver versiones
+        </a>
+      </div>
+      <div class="hero-meta">Windows 10 / 11 (x64) · Instalador oficial con auto-actualización · v1.4.3</div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Diseñada para jugar sin fricción</h2>
+        <p>Una alternativa moderna y cuidada a XBPlay y Greenlight, pensada desde el primer momento para pantalla completa y control con mando.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">🎮</div>
+          <h3>Interfaz estilo Portal</h3>
+          <p>Pantalla de bienvenida con halo verde, selector flotante de Remote Play, Cloud Gaming y Galería, y navegación 100% con gamepad.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Remote Play &amp; xCloud</h3>
+          <p>Streaming directo por WebRTC hasta 1440p y 25 Mbps con catálogo de Xbox Cloud Gaming organizado en estanterías horizontales y cuadrícula 3 columnas.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">✨</div>
+          <h3>AMD FSR / RCAS por GPU</h3>
+          <p>Shader WebGL2 de nitidez en tiempo real con niveles Off, Suave, Medio y Alto, además de perfiles de imagen y relación de aspecto.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎛️</div>
+          <h3>Menú rápido y OSD en vivo</h3>
+          <p>Panel translúcido lateral con control instantáneo de brillo y volumen de Windows mediante daemon nativo, ocultándose para previsualizar el juego.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📊</div>
+          <h3>HUD táctil movible</h3>
+          <p>Muestra latencia, resolución, FPS y bitrate en vivo. Arrastra la barra a cualquier esquina de la pantalla con el dedo o el ratón.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📸</div>
+          <h3>Galería integrada</h3>
+          <p>Haz capturas PNG y clips de vídeo .webm directamente desde el stream y gestiónalos sin salir de la aplicación.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="section-head">
+        <h2>Auto-actualizable desde GitHub</h2>
+        <p>xbportal consulta automáticamente las últimas releases en GitHub, descarga la actualización en segundo plano y reemplaza la app sin perder tu sesión ni tu configuración.</p>
+      </div>
+      <div class="download-box" id="download">
+        <div>
+          <h2>Descarga xbportal v1.4.3</h2>
+          <p>Ejecuta el instalador <strong>xbportal-Setup-1.4.3.exe</strong> para instalar la app y crear los accesos directos. Las futuras actualizaciones se descargan e instalan automáticamente desde GitHub.</p>
+          <div class="steps">
+            <span class="step-pill">1. Descarga el .exe</span>
+            <span class="step-pill">2. Instala xbportal</span>
+            <span class="step-pill">3. Inicia sesión con Xbox</span>
+            <span class="step-pill">4. Juega con mando</span>
+          </div>
+        </div>
+        <a href="https://github.com/jcoronass/xbportal/releases/download/v1.4.3/xbportal-Setup-1.4.3.exe" class="btn btn-primary">
+          Descargar v1.4.3 (.exe)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>xbportal</strong> · Proyecto independiente no afiliado con Microsoft ni Xbox ·
+        <a href="https://github.com/jcoronass/xbportal" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/jcoronass/xbportal/releases" target="_blank" rel="noopener">Releases</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('xbportal-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    const syncIcon = () => { btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀'; };
+    syncIcon();
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('xbportal-theme', next);
+      syncIcon();
+    });
+  </script>
+</body>
+</html>
