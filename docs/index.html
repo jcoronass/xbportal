@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>xbportal — Tu consola Xbox, estilo Portal en Windows</title>
-  <meta name="description" content="xbportal v2.0.0: aplicación nativa en Rust (~3,5 MB) todo-en-uno de Remote Play (RTCP REMB en caliente, WebCodecs ~1 ms decode) y Xbox Cloud Gaming para Windows y portátiles (ROG Ally, Legion Go). FSR/RCAS WebGL2, editor de HUD con vista previa y auto-actualizaciones." />
-  <meta property="og:title" content="xbportal v2.0.0 — Xbox Remote Play &amp; Cloud Gaming nativo en Rust" />
-  <meta property="og:description" content="Solo ~3,5 MB y ~68 MB de RAM. Motor WebRTC nativo en Rust con cambio de bitrate en caliente (RTCP REMB), WebCodecs Zero-Buffer, AMD FSR/RCAS WebGL2 y editor de HUD en vivo." />
+  <meta name="description" content="xbportal v2.0.1: aplicación nativa en Rust (~3,5 MB) todo-en-uno de Remote Play (RTCP REMB en caliente, micrófono Opus nativo, WebCodecs ~1 ms decode), Xbox Cloud Gaming y Widget oficial de Xbox Game Bar para Windows y portátiles (ROG Ally, Legion Go)." />
+  <meta property="og:title" content="xbportal v2.0.1 — Xbox Remote Play, Cloud Gaming &amp; Widget Game Bar" />
+  <meta property="og:description" content="Solo ~3,5 MB y ~60 MB de RAM. Motor WebRTC nativo en Rust con RTCP REMB, micrófono Opus nativo, Botón Guía y Energía Xbox a 125 Hz, AMD FSR/RCAS WebGL2 y Widget oficial de Xbox Game Bar." />
   <meta property="og:image" content="https://jcoronass.github.io/xbportal/xbportal.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./xbportal.png" />
@@ -414,7 +414,7 @@
       </div>
       <div class="nav-actions">
         <button id="themeToggle" class="btn btn-ghost theme-btn" aria-label="Cambiar tema">☀</button>
-        <a href="https://github.com/jcoronass/xbportal/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">v2.0.0</a>
+        <a href="https://github.com/jcoronass/xbportal/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">v2.0.1</a>
       </div>
     </nav>
   </div>
@@ -423,24 +423,27 @@
     <section class="hero">
       <div class="badge">
         <span class="badge-dot"></span>
-        <span>Nuevo · xbportal v2.0.0 — Motor nativo en Rust (~3,5 MB) · RTCP REMB en caliente · ~1 ms decode</span>
+        <span>Nuevo · xbportal v2.0.1 — Micrófono Opus en Rust · Guía/Energía 125 Hz · Widget Xbox Game Bar</span>
       </div>
       <div class="hero-icon-wrap">
         <img src="./xbportal.png" alt="xbportal icon" class="hero-icon" />
       </div>
       <h1>Tu Xbox, con la elegancia de <span>Portal</span> en Windows</h1>
       <p>
-        Reescrita en Rust + Tauri v2: pasa de 92 MB a solo ~3,5 MB y ~68 MB de RAM. Remote Play a 125 Hz con motor WebRTC nativo, cambio de bitrate en caliente sin reconectar (RTCP REMB), decodificación WebCodecs de ~1 ms, AMD FSR/RCAS en GPU y Xbox Cloud Gaming.
+        Reescrita en Rust + Tauri v2: solo ~3,5 MB y ~60 MB de RAM. Remote Play a 125 Hz con motor WebRTC nativo, bitrate en caliente (RTCP REMB), micrófono Opus sin reconectar, Botón Guía y Energía Xbox, AMD FSR/RCAS en GPU y Widget oficial para Xbox Game Bar.
       </p>
       <div class="hero-cta">
-        <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.0/xbportal-Setup-2.0.0.exe" class="btn btn-primary">
-          Descargar instalador v2.0.0 (.exe)
+        <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.1/xbportal-Setup-2.0.1.exe" class="btn btn-primary">
+          Descargar instalador v2.0.1 (.exe)
+        </a>
+        <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.1/xbportal-GameBar-Widget-2.0.1.zip" class="btn btn-ghost">
+          Widget Xbox Game Bar (.msix)
         </a>
         <a href="https://github.com/jcoronass/xbportal/releases" class="btn btn-ghost" target="_blank" rel="noopener">
           Ver versiones
         </a>
       </div>
-      <div class="hero-meta">Windows 10 / 11 (x64) · Instalador nativo Rust (~3,5 MB) con auto-actualización · v2.0.0</div>
+      <div class="hero-meta">Windows 10 / 11 (x64) · Instalador nativo Rust (~3,5 MB) + Widget Game Bar opcional · v2.0.1</div>
     </section>
 
     <section id="showcase">
@@ -488,8 +491,8 @@
       <div class="grid">
         <article class="card">
           <div class="card-icon">🦀</div>
-          <h3>Núcleo Rust + WebRTC Nativo</h3>
-          <p>Solo ~3,5 MB de instalador y ~68 MB de RAM. Vídeo Zero-Buffer por WebCodecs (~1 ms decode), audio Opus paralelo y mando binario a 125 Hz.</p>
+          <h3>Núcleo Rust + Micrófono Opus</h3>
+          <p>Solo ~3,5 MB y ~60 MB de RAM. Vídeo Zero-Buffer WebCodecs (~1 ms), audio Opus bidireccional con micrófono en vivo y mando a 125 Hz.</p>
         </article>
         <article class="card">
           <div class="card-icon">⚡</div>
@@ -503,8 +506,8 @@
         </article>
         <article class="card">
           <div class="card-icon">🎛️</div>
-          <h3>Menú rápido y OSD en vivo</h3>
-          <p>Panel translúcido con gesto táctil lateral derecho, brillo y volumen Win32 COM en 0 ms, batería, indicador de motor e iconos bicolores.</p>
+          <h3>QAM integrado o Widget Game Bar</h3>
+          <p>Elige entre el Menú Rápido integrado, el Widget oficial de Xbox Game Bar (.msix) o ambos: brillo, volumen, Guía Xbox, energía, micro, captura y presets.</p>
         </article>
         <article class="card">
           <div class="card-icon">📊</div>
@@ -526,18 +529,23 @@
       </div>
       <div class="download-box" id="download">
         <div>
-          <h2>Descarga xbportal v2.0.0</h2>
-          <p>Ejecuta el instalador <strong>xbportal-Setup-2.0.0.exe</strong> (~3,5 MB) para instalar o actualizar desde v1.x limpiando automáticamente los archivos antiguos de Electron sin perder tu cuenta ni ajustes.</p>
+          <h2>Descarga xbportal v2.0.1</h2>
+          <p>Ejecuta el instalador <strong>xbportal-Setup-2.0.1.exe</strong> (~3,5 MB) para instalar o actualizar sin perder tu cuenta ni ajustes. Si prefieres usar el Menú Rápido dentro de Xbox Game Bar (<code>Win + G</code>), descarga también el paquete opcional <strong>Widget Xbox Game Bar</strong>.</p>
           <div class="steps">
             <span class="step-pill">1. Descarga el .exe (~3,5 MB)</span>
-            <span class="step-pill">2. Instala xbportal</span>
-            <span class="step-pill">3. Inicia sesión con Xbox</span>
+            <span class="step-pill">2. Instala xbportal v2.0.1</span>
+            <span class="step-pill">3. (Opcional) Instala Widget Game Bar</span>
             <span class="step-pill">4. Juega a 125 Hz en Rust</span>
           </div>
         </div>
-        <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.0/xbportal-Setup-2.0.0.exe" class="btn btn-primary">
-          Descargar v2.0.0 (.exe)
-        </a>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.1/xbportal-Setup-2.0.1.exe" class="btn btn-primary">
+            Descargar v2.0.1 (.exe)
+          </a>
+          <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.1/xbportal-GameBar-Widget-2.0.1.zip" class="btn btn-ghost">
+            Widget Game Bar (.zip)
+          </a>
+        </div>
       </div>
     </section>
   </main>
