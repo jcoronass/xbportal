@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>xbportal — Tu consola Xbox, estilo Portal en Windows</title>
-  <meta name="description" content="xbportal v1.0.0: aplicación todo-en-uno de Remote Play y Xbox Cloud Gaming para Windows y handhelds (ROG Ally, Legion Go). Interfaz inspirada en PS Portal, FSR WebGL2, brillo/volumen instantáneo y auto-actualizaciones por GitHub." />
-  <meta property="og:title" content="xbportal — Xbox Remote Play &amp; Cloud Gaming en Windows" />
-  <meta property="og:description" content="Interfaz limpia tipo PS Portal para Xbox Series X|S y xCloud. 1440p WebRTC, AMD FidelityFX RCAS (FSR), menú rápido y actualizaciones automáticas." />
+  <meta name="description" content="xbportal v2.0.0: aplicación nativa en Rust (~3,5 MB) todo-en-uno de Remote Play (RTCP REMB en caliente, WebCodecs ~1 ms decode) y Xbox Cloud Gaming para Windows y portátiles (ROG Ally, Legion Go). FSR/RCAS WebGL2, editor de HUD con vista previa y auto-actualizaciones." />
+  <meta property="og:title" content="xbportal v2.0.0 — Xbox Remote Play &amp; Cloud Gaming nativo en Rust" />
+  <meta property="og:description" content="Solo ~3,5 MB y ~68 MB de RAM. Motor WebRTC nativo en Rust con cambio de bitrate en caliente (RTCP REMB), WebCodecs Zero-Buffer, AMD FSR/RCAS WebGL2 y editor de HUD en vivo." />
   <meta property="og:image" content="https://jcoronass.github.io/xbportal/xbportal.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./xbportal.png" />
@@ -414,7 +414,7 @@
       </div>
       <div class="nav-actions">
         <button id="themeToggle" class="btn btn-ghost theme-btn" aria-label="Cambiar tema">☀</button>
-        <a href="https://github.com/jcoronass/xbportal/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">v1.5.7</a>
+        <a href="https://github.com/jcoronass/xbportal/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">v2.0.0</a>
       </div>
     </nav>
   </div>
@@ -423,31 +423,30 @@
     <section class="hero">
       <div class="badge">
         <span class="badge-dot"></span>
-        <span>Novedad · xbportal v1.5.7 — Bitrate Auto-Input / Auto-Calidad + 1080p HQ (Tizen) + ruta LAN ICE</span>
+        <span>Nuevo · xbportal v2.0.0 — Motor nativo en Rust (~3,5 MB) · RTCP REMB en caliente · ~1 ms decode</span>
       </div>
       <div class="hero-icon-wrap">
         <img src="./xbportal.png" alt="xbportal icon" class="hero-icon" />
       </div>
       <h1>Tu Xbox, con la elegancia de <span>Portal</span> en Windows</h1>
       <p>
-        Remote Play ultra-reactivo a 125 Hz y Xbox Cloud Gaming inteligente para PC y portátiles Windows como ROG Ally o Legion Go.
-        Interfaz completa con mando, detección automática de suscripción, FSR WebGL2, ajustes estilo Command Center y auto-actualizaciones desde GitHub.
+        Reescrita en Rust + Tauri v2: pasa de 92 MB a solo ~3,5 MB y ~68 MB de RAM. Remote Play a 125 Hz con motor WebRTC nativo, cambio de bitrate en caliente sin reconectar (RTCP REMB), decodificación WebCodecs de ~1 ms, AMD FSR/RCAS en GPU y Xbox Cloud Gaming.
       </p>
       <div class="hero-cta">
-        <a href="https://github.com/jcoronass/xbportal/releases/download/v1.5.7/xbportal-Setup-1.5.7.exe" class="btn btn-primary">
-          Descargar instalador (.exe)
+        <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.0/xbportal-Setup-2.0.0.exe" class="btn btn-primary">
+          Descargar instalador v2.0.0 (.exe)
         </a>
         <a href="https://github.com/jcoronass/xbportal/releases" class="btn btn-ghost" target="_blank" rel="noopener">
           Ver versiones
         </a>
       </div>
-      <div class="hero-meta">Windows 10 / 11 (x64) · Instalador oficial con auto-actualización · v1.5.7</div>
+      <div class="hero-meta">Windows 10 / 11 (x64) · Instalador nativo Rust (~3,5 MB) con auto-actualización · v2.0.0</div>
     </section>
 
     <section id="showcase">
       <div class="section-head">
         <h2>Diseñada al detalle para mando y pantalla táctil</h2>
-        <p>Capturas reales de xbportal v1.5.0: bienvenida estilo Portal, carrusel de orbes, menú rápido con iconos y ajustes inspirados en Armoury Crate.</p>
+        <p>Bienvenida estilo Portal, selector inteligente de Remote Play / Cloud / Biblioteca en la nube, menú rápido bicolor y ajustes con guardado automático y editor de HUD.</p>
       </div>
       <div class="showcase-grid">
         <figure class="shot-card">
@@ -475,7 +474,7 @@
           <div class="shot-frame"><img src="./screenshots/settings.png" alt="Ajustes estilo Armoury Crate" loading="lazy" /></div>
           <figcaption class="shot-caption">
             <h3>Ajustes estilo Command Center</h3>
-            <p>4 categorías con LB/RB, cero desplegables, perfiles LAN/Cloud, zona muerta, vibración y música propia.</p>
+            <p>5 pestañas con LB/RB (incluyendo editor de HUD en vivo), presets Auto/Lag/Calidad y guardado automático instantáneo.</p>
           </figcaption>
         </figure>
       </div>
@@ -484,38 +483,38 @@
     <section id="features">
       <div class="section-head">
         <h2>Diseñada para jugar sin fricción</h2>
-        <p>Una alternativa moderna y cuidada a XBPlay y Greenlight, pensada desde el primer momento para pantalla completa y control con mando.</p>
+        <p>Núcleo nativo en Rust (~3,5 MB) pensado desde el primer momento para pantalla completa, portátiles Windows y mínima latencia.</p>
       </div>
       <div class="grid">
         <article class="card">
-          <div class="card-icon">🎮</div>
-          <h3>Interfaz estilo Portal</h3>
-          <p>Pantalla de bienvenida con halo verde, selector flotante de Remote Play, Cloud Gaming y Galería, y navegación 100% con gamepad.</p>
+          <div class="card-icon">🦀</div>
+          <h3>Núcleo Rust + WebRTC Nativo</h3>
+          <p>Solo ~3,5 MB de instalador y ~68 MB de RAM. Vídeo Zero-Buffer por WebCodecs (~1 ms decode), audio Opus paralelo y mando binario a 125 Hz.</p>
         </article>
         <article class="card">
           <div class="card-icon">⚡</div>
-          <h3>Remote Play &amp; xCloud</h3>
-          <p>Streaming directo por WebRTC hasta 1440p y 25 Mbps con bitrate adaptativo Auto-Input (mínimo lag) y Auto-Calidad (máxima nitidez), además del catálogo de Xbox Cloud Gaming.</p>
+          <h3>RTCP REMB en caliente + Presets</h3>
+          <p>Cambia entre Auto, Lag y Calidad (o ajusta el bitrate manual) sin reconectar ni cortar el juego gracias a paquetes RTCP REMB directos desde Rust.</p>
         </article>
         <article class="card">
           <div class="card-icon">✨</div>
-          <h3>AMD FSR / RCAS por GPU</h3>
-          <p>Shader WebGL2 de nitidez en tiempo real con niveles Off, Suave, Medio y Alto, además de perfiles de imagen y relación de aspecto.</p>
+          <h3>AMD FSR / RCAS en GPU (WebGL2)</h3>
+          <p>Shader RCAS integrado directamente en el renderizador WebCodecs sin copias extra, con niveles Off, Suave, Medio y Alto en tiempo real.</p>
         </article>
         <article class="card">
           <div class="card-icon">🎛️</div>
           <h3>Menú rápido y OSD en vivo</h3>
-          <p>Panel translúcido lateral con control instantáneo de brillo y volumen de Windows mediante daemon nativo, ocultándose para previsualizar el juego.</p>
+          <p>Panel translúcido con gesto táctil lateral derecho, brillo y volumen Win32 COM en 0 ms, batería, indicador de motor e iconos bicolores.</p>
         </article>
         <article class="card">
           <div class="card-icon">📊</div>
-          <h3>HUD táctil movible</h3>
-          <p>Muestra latencia, resolución, FPS y bitrate en vivo. Arrastra la barra a cualquier esquina de la pantalla con el dedo o el ratón.</p>
+          <h3>Editor de HUD personalizable</h3>
+          <p>Vista previa en vivo, 3 tamaños, opacidad, 5 fondos y toggles individuales para FPS, bitrate, ping, decode ms, resolución, hora y batería.</p>
         </article>
         <article class="card">
-          <div class="card-icon">📸</div>
-          <h3>Galería integrada</h3>
-          <p>Haz capturas PNG y clips de vídeo .webm directamente desde el stream y gestiónalos sin salir de la aplicación.</p>
+          <div class="card-icon">☁️</div>
+          <h3>Cloud Gaming y Biblioteca en nube</h3>
+          <p>Catálogo de Xbox Cloud Gaming, juegos comprados en la nube, detección de suscripción y galería integrada de capturas PNG y clips .webm.</p>
         </article>
       </div>
     </section>
@@ -527,17 +526,17 @@
       </div>
       <div class="download-box" id="download">
         <div>
-          <h2>Descarga xbportal v1.5.7</h2>
-          <p>Ejecuta el instalador <strong>xbportal-Setup-1.5.7.exe</strong> para instalar la app y crear los accesos directos. Las futuras actualizaciones se descargan e instalan automáticamente desde GitHub.</p>
+          <h2>Descarga xbportal v2.0.0</h2>
+          <p>Ejecuta el instalador <strong>xbportal-Setup-2.0.0.exe</strong> (~3,5 MB) para instalar o actualizar desde v1.x limpiando automáticamente los archivos antiguos de Electron sin perder tu cuenta ni ajustes.</p>
           <div class="steps">
-            <span class="step-pill">1. Descarga el .exe</span>
+            <span class="step-pill">1. Descarga el .exe (~3,5 MB)</span>
             <span class="step-pill">2. Instala xbportal</span>
             <span class="step-pill">3. Inicia sesión con Xbox</span>
-            <span class="step-pill">4. Juega a 125 Hz</span>
+            <span class="step-pill">4. Juega a 125 Hz en Rust</span>
           </div>
         </div>
-        <a href="https://github.com/jcoronass/xbportal/releases/download/v1.5.7/xbportal-Setup-1.5.7.exe" class="btn btn-primary">
-          Descargar v1.5.7 (.exe)
+        <a href="https://github.com/jcoronass/xbportal/releases/download/v2.0.0/xbportal-Setup-2.0.0.exe" class="btn btn-primary">
+          Descargar v2.0.0 (.exe)
         </a>
       </div>
     </section>
