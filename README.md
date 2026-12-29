@@ -4,8 +4,9 @@ Aplicación nativa en **Rust** todo-en-uno de **Xbox Remote Play** y **Xbox Clou
 
 - 🌐 **Web oficial:** https://jcoronass.github.io/xbportal/
 - ⬇️ **Windows (v2.5.0, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-Setup-2.5.0.exe
-- 🎮 **AYN Thor — Doble Pantalla (v2.5.0, ~5,6 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-android-2.5.0-dual.apk
-- 🔄 **Auto-actualizable:** tanto la versión Windows (`.exe`) como la edición AYN Thor (`-dual.apk`) detectan, descargan con progreso en vivo e instalan automáticamente nuevas versiones desde GitHub Releases.
+- 📱 **Android — 1 Pantalla (v2.5.0, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-android-2.5.0.apk
+- 🎮 **AYN Thor — Doble Pantalla (v2.5.0, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-android-2.5.0-dual.apk
+- 🔄 **Auto-actualizable:** tanto Windows (`.exe`) como Android 1 pantalla (`.apk`) y AYN Thor (`-dual.apk`) detectan, descargan con progreso en vivo e instalan automáticamente nuevas versiones desde GitHub Releases.
 
 ### Novedades AYN Thor (`v2.5.0`)
 - **Doble pantalla nativa a 120 Hz:** juego limpio arriba (`1920×1080`) sin HUD ni overlays, y centro de mando táctil abajo (`1240×1080`) con **Rápido | Métricas | Ajustes | Red | Perfil** + botón **🌙** para apagar la pantalla inferior en negro puro OLED y encenderla al tocar.
