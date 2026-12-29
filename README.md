@@ -3,7 +3,7 @@
 Aplicación nativa en **Rust** todo-en-uno de **Xbox Remote Play** y **Xbox Cloud Gaming** para **Windows** (ROG Ally, Legion Go), **Android (móviles y portátiles)** y **AYN Thor (doble pantalla)**.
 
 - 🌐 **Web oficial:** https://jcoronass.github.io/xbportal/
-- ⬇️ **Windows (v2.5.1, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.1/xbportal-Setup-2.5.1.exe
+- ⬇️ **Windows (v2.5.2, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.2/xbportal-Setup-2.5.2.exe
 - 📱 **Android — 1 Pantalla (v2.5.1, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.1/xbportal-android-2.5.1.apk
 - 🎮 **AYN Thor — Doble Pantalla (v2.5.1, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.1/xbportal-android-2.5.1-dual.apk
 - 🔄 **Auto-actualizable:** tanto Windows (`.exe`) como Android 1 pantalla (`.apk`) y AYN Thor (`-dual.apk`) detectan, descargan con progreso en vivo e instalan automáticamente nuevas versiones desde GitHub Releases.
