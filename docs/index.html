@@ -250,6 +250,59 @@
     }
     .section-head p { color: var(--text-muted); font-size: 1.02rem; }
 
+    /* AYN Thor Dual-Screen Stacked Showcase */
+    .thor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .thor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    }
+    .thor-dual-stack {
+      padding: 14px 14px 12px;
+      background: linear-gradient(180deg, rgba(16, 124, 16, 0.12), rgba(10, 14, 12, 0.92));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .thor-screen {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #040907;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .thor-screen.top {
+      aspect-ratio: 16 / 9;
+    }
+    .thor-screen.bottom {
+      width: 72%;
+      aspect-ratio: 1240 / 1080;
+      border-color: rgba(74, 222, 128, 0.28);
+    }
+    .thor-hinge {
+      width: 58%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .thor-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* Feature Grid */
     .grid {
       display: grid;
@@ -453,31 +506,73 @@
       </div>
       <div class="showcase-grid">
         <figure class="shot-card">
-          <div class="shot-frame"><img src="./screenshots/welcome.png" alt="Pantalla de bienvenida xbportal" loading="lazy" /></div>
+          <div class="shot-frame"><img src="./screenshots/welcome.png" alt="Pantalla de bienvenida xbportal v2.5.0" loading="lazy" /></div>
           <figcaption class="shot-caption">
             <h3>Pantalla de bienvenida Portal</h3>
-            <p>Arranque instantáneo en pantalla completa con halo verde Xbox esperando un toque de A.</p>
+            <p>Arranque instantáneo en pantalla completa con halo verde Xbox, campo de estrellas y transición cinematográfica al pulsar A.</p>
           </figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-frame"><img src="./screenshots/home.png" alt="Selector principal de orbes" loading="lazy" /></div>
+          <div class="shot-frame"><img src="./screenshots/home.png" alt="Selector principal de orbes xbportal v2.5.0" loading="lazy" /></div>
           <figcaption class="shot-caption">
             <h3>Selector inteligente de juego</h3>
-            <p>Remote Play, acceso directo «Continuar jugando», Cloud Gaming según tu suscripción y Galería.</p>
+            <p>Remote Play con ping LAN en vivo, acceso directo «Continuar jugando», Cloud Gaming, Biblioteca en nube y Galería.</p>
           </figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-frame"><img src="./screenshots/quickmenu.png" alt="Menú rápido lateral xbportal" loading="lazy" /></div>
+          <div class="shot-frame"><img src="./screenshots/quickmenu.png" alt="Menú rápido estilo PS Portal xbportal v2.5.0" loading="lazy" /></div>
           <figcaption class="shot-caption">
-            <h3>Menú Rápido con navegación 2D</h3>
-            <p>Brillo y volumen real de Windows en directo, cuadrícula de iconos y descripción contextual debajo.</p>
+            <h3>Menú Rápido estilo PS Portal</h3>
+            <p>Brillo y volumen real de Windows, selector de Salida de audio, perfil de rendimiento, HUD y baja latencia 250 Hz.</p>
           </figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-frame"><img src="./screenshots/settings.png" alt="Ajustes estilo Armoury Crate" loading="lazy" /></div>
+          <div class="shot-frame"><img src="./screenshots/settings.png" alt="Ajustes a pantalla completa xbportal v2.5.0" loading="lazy" /></div>
           <figcaption class="shot-caption">
-            <h3>Ajustes estilo Command Center</h3>
-            <p>5 pestañas con LB/RB (incluyendo editor de HUD en vivo), presets Auto/Lag/Calidad y guardado automático instantáneo.</p>
+            <h3>Ajustes a pantalla completa (4×4)</h3>
+            <p>5 pestañas centradas con iconos Xbox reales, presets Auto/Lag/Calidad, Super-Resolución GPU 1-pasada y guardado automático.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ayn-thor">
+      <div class="section-head">
+        <h2>Edición oficial Doble Pantalla — AYN Thor</h2>
+        <p>120 Hz nativos en ambas pantallas, <strong>Hardware Zero-Copy WebRTC (~19 ms decoder)</strong> y centro de mando táctil abajo sin tapar jamás la partida.</p>
+      </div>
+      <div class="thor-grid">
+        <figure class="thor-card">
+          <div class="thor-dual-stack">
+            <div class="thor-screen top"><img src="./screenshots/thor-home.png" alt="AYN Thor pantalla superior — Inicio limpio" loading="lazy" /></div>
+            <div class="thor-hinge" aria-hidden="true"></div>
+            <div class="thor-screen bottom"><img src="./screenshots/thor-quickmenu.png" alt="AYN Thor pantalla inferior — Menú Rápido táctil" loading="lazy" /></div>
+          </div>
+          <figcaption class="shot-caption">
+            <h3>Inicio + Menú Rápido táctil</h3>
+            <p>Orbes limpios arriba con perfil, Wi-Fi y batería siempre visibles. Abajo: brillo/volumen real, salida de audio y controles en 2 columnas sin scroll.</p>
+          </figcaption>
+        </figure>
+        <figure class="thor-card">
+          <div class="thor-dual-stack">
+            <div class="thor-screen top"><img src="./screenshots/thor-stream-top.png" alt="AYN Thor pantalla superior — Remote Play sin HUD" loading="lazy" /></div>
+            <div class="thor-hinge" aria-hidden="true"></div>
+            <div class="thor-screen bottom"><img src="./screenshots/thor-metrics.png" alt="AYN Thor pantalla inferior — Métricas en vivo" loading="lazy" /></div>
+          </div>
+          <figcaption class="shot-caption">
+            <h3>Juego 100% limpio + Métricas en vivo</h3>
+            <p>Cero HUD ni overlays sobre la partida. En la pantalla inferior: FPS, bitrate, latencia de red, decoder GPU (~19 ms), pérdida, batería y gráfica en tiempo real.</p>
+          </figcaption>
+        </figure>
+        <figure class="thor-card">
+          <div class="thor-dual-stack">
+            <div class="thor-screen top"><img src="./screenshots/thor-stream-top.png" alt="AYN Thor pantalla superior — Partida activa" loading="lazy" /></div>
+            <div class="thor-hinge" aria-hidden="true"></div>
+            <div class="thor-screen bottom"><img src="./screenshots/thor-settings.png" alt="AYN Thor pantalla inferior — Ajustes táctiles" loading="lazy" /></div>
+          </div>
+          <figcaption class="shot-caption">
+            <h3>Ajustes y Red sin scroll</h3>
+            <p>Ajustes, Red (IP Xbox, Router y Device ID) y Perfil Xbox completamente táctiles en la inferior, botón 🌙 OLED para apagarla al jugar y foco exclusivo del mando arriba.</p>
           </figcaption>
         </figure>
       </div>
