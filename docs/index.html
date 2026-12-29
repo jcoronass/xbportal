@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>xbportal — Tu consola Xbox, estilo Portal en Windows</title>
-  <meta name="description" content="xbportal v2.5.0: aplicación nativa en Rust (~3,9 MB) de Xbox Remote Play (250 Hz, Super-Resolución GPU AMD FSR 1.0 + Croma 4:4:4 + Auto-HDR, hasta 35 Mbps, Menú rápido estilo PS Portal, Perfil Xbox y Tour) y Cloud Gaming para Windows y portátiles (ROG Ally, Legion Go)." />
-  <meta property="og:title" content="xbportal v2.5.0 — Xbox Remote Play &amp; Cloud Gaming nativo en Rust" />
-  <meta property="og:description" content="Solo ~3,9 MB y ~60 MB de RAM. Mando a 250 Hz, Super-Resolución GPU 1-pasada (FSR 1.0 12-tap + Croma 4:4:4 + Auto-HDR), hasta 35 Mbps en caliente, Menú rápido estilo PS Portal y Xbox Cloud Gaming." />
+  <title>xbportal — Tu consola Xbox, estilo Portal en Windows y Android</title>
+  <meta name="description" content="xbportal v2.5.0: aplicación nativa en Rust para Windows (~3,9 MB) y Android / AYN Thor (~5,9 MB). Xbox Remote Play a 250 Hz, ~2 ms decoder en Android, mando táctil superpuesto, Super-Resolución GPU AMD FSR 1.0 + Auto-HDR, Menú rápido estilo PS Portal y Cloud Gaming." />
+  <meta property="og:title" content="xbportal v2.5.0 — Xbox Remote Play &amp; Cloud Gaming nativo en Rust (Windows y Android)" />
+  <meta property="og:description" content="Windows (~3,9 MB) y Android / AYN Thor (~5,9 MB). Motor nativo ~2 ms decoder, Wi-Fi baja latencia, mando táctil superpuesto a 250 Hz, Menú rápido estilo PS Portal y Xbox Cloud Gaming." />
   <meta property="og:image" content="https://jcoronass.github.io/xbportal/xbportal.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./xbportal.png" />
@@ -371,6 +371,10 @@
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
+    .shot-frame.mobile-frame {
+      aspect-ratio: 20 / 9.2;
+      background: #050807;
+    }
     .shot-frame img {
       width: 100%;
       height: 100%;
@@ -459,9 +463,10 @@
         <span>xbportal</span>
       </a>
       <div class="nav-links">
-        <a href="#showcase">Capturas</a>
+        <a href="#showcase">Windows</a>
+        <a href="#android">Android</a>
+        <a href="#ayn-thor">AYN Thor</a>
         <a href="#features">Funciones</a>
-        <a href="#updates">Auto-actualización</a>
         <a href="#download">Descargar</a>
         <a href="https://github.com/jcoronass/xbportal" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -481,9 +486,9 @@
       <div class="hero-icon-wrap">
         <img src="./xbportal.png" alt="xbportal icon" class="hero-icon" />
       </div>
-      <h1>Tu Xbox, con la elegancia de <span>Portal</span> en Windows</h1>
+      <h1>Tu Xbox, con la elegancia de <span>Portal</span> en Windows y Android</h1>
       <p>
-        Reescrita en Rust + Tauri v2: solo ~3,9 MB y ~60 MB de RAM. Remote Play a 250 Hz con Super-Resolución GPU 1-pasada (AMD FSR 1.0 12-tap + Croma 4:4:4 + Auto-HDR) hasta 35 Mbps en caliente, Menú rápido estilo PS Portal con salida de audio, Perfil Xbox interactivo y Xbox Cloud Gaming.
+        Nativa en Rust: ~3,9 MB en Windows y ~5,9 MB en Android. Remote Play a 250 Hz con motor nativo <code>MediaCodec</code> (~2 ms decoder) + Wi-Fi de baja latencia, mando táctil Xbox superpuesto, Super-Resolución GPU (AMD FSR 1.0 + Auto-HDR), Menú rápido estilo PS Portal, Doble Pantalla AYN Thor y Xbox Cloud Gaming.
       </p>
       <div class="hero-cta">
         <a href="https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-Setup-2.5.0.exe" class="btn btn-primary">
@@ -536,10 +541,47 @@
       </div>
     </section>
 
+    <section id="android">
+      <div class="section-head">
+        <h2>Edición oficial Android — Móviles y Portátiles</h2>
+        <p>Toda la experiencia Portal en tu móvil o portátil Android: <strong>motor nativo SurfaceView + MediaCodec (~2,1 ms decoder)</strong> con parcheo SPS sin reordenación, <strong>Wi-Fi baja latencia</strong>, <strong>120 Hz</strong>, Menú Rápido en 1 columna y <strong>mando táctil Xbox superpuesto a 250 Hz</strong>.</p>
+      </div>
+      <div class="showcase-grid">
+        <figure class="shot-card">
+          <div class="shot-frame mobile-frame"><img src="./screenshots/android-welcome.png?v=250c" alt="xbportal Android — Pantalla de bienvenida Portal" loading="lazy" /></div>
+          <figcaption class="shot-caption">
+            <h3>Bienvenida Portal a 120 Hz</h3>
+            <p>Interfaz adaptada a pantallas móviles ultrapanorámicas con anillo concéntrico, Tour de bienvenida compacto, batería/reloj y control táctil o con mando.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame mobile-frame"><img src="./screenshots/android-stream.png?v=250c" alt="xbportal Android — Stream nativo 2 ms decoder" loading="lazy" /></div>
+          <figcaption class="shot-caption">
+            <h3>Motor nativo ~2 ms + Wi-Fi baja latencia</h3>
+            <p><code>SurfaceView</code> directo por hardware con <code>max_num_reorder_frames=0</code>, bloqueo <code>WIFI_MODE_FULL_LOW_LATENCY</code>, categoría Juego y 60 FPS clavados.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame mobile-frame"><img src="./screenshots/android-touchpad.png?v=250c" alt="xbportal Android — Mando táctil Xbox superpuesto" loading="lazy" /></div>
+          <figcaption class="shot-caption">
+            <h3>Mando táctil Xbox superpuesto (250 Hz)</h3>
+            <p>Activable desde el Menú Rápido: multitáctil translúcido con <code>LT/LB</code>, <code>RB/RT</code>, sticks 360°, cruceta de 8 vías, <code>A/B/X/Y</code>, respuesta háptica e inyección nativa a 0 ms.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame mobile-frame"><img src="./screenshots/android-qam.png?v=250c" alt="xbportal Android — Menú rápido compacto 1 columna" loading="lazy" /></div>
+          <figcaption class="shot-caption">
+            <h3>Menú Rápido compacto en 1 columna</h3>
+            <p>Brillo y volumen real de Android, salida de audio, interruptor de mando en pantalla, telemetría HUD, Replay 30 s y perfiles de rendimiento sin salir del juego.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="ayn-thor">
       <div class="section-head">
         <h2>Edición oficial Doble Pantalla — AYN Thor</h2>
-        <p>120 Hz nativos en ambas pantallas, <strong>motor nativo SurfaceView + Qualcomm MediaCodec (~5–7 ms decoder)</strong> con mando a 250 Hz y centro de mando táctil abajo sin tapar jamás la partida.</p>
+        <p>120 Hz nativos en ambas pantallas, <strong>motor nativo SurfaceView + Qualcomm MediaCodec (~2–3 ms decoder)</strong> con Wi-Fi de baja latencia, mando integrado a 250 Hz y centro de mando táctil abajo sin tapar jamás la partida.</p>
       </div>
       <div class="thor-grid">
         <figure class="thor-card">
@@ -561,7 +603,7 @@
           </div>
           <figcaption class="shot-caption">
             <h3>Juego 100% limpio + Métricas en vivo</h3>
-            <p>Cero HUD ni overlays sobre la partida. En la pantalla inferior: FPS, bitrate, latencia de red, decoder GPU (~5–7 ms), pérdida, batería y gráfica en tiempo real.</p>
+            <p>Cero HUD ni overlays sobre la partida. En la pantalla inferior: FPS, bitrate, latencia de red, decoder GPU (~2–3 ms), pérdida, batería y gráfica en tiempo real.</p>
           </figcaption>
         </figure>
         <figure class="thor-card">
@@ -616,8 +658,8 @@
         </article>
         <article class="card">
           <div class="card-icon">📱</div>
-          <h3>Soporte Doble Pantalla — AYN Thor (v2.5.0)</h3>
-          <p>120 Hz nativos en ambas pantallas con <strong>SurfaceView + Qualcomm MediaCodec (~5–7 ms decoder)</strong>, <strong>AudioTrack FastMixer</strong> y <strong>mando nativo a 250 Hz</strong> directo a Rust. Juego limpio arriba sin HUD y centro de mando táctil abajo sin scroll: <strong>Rápido · Métricas en vivo · Ajustes · Red · Perfil</strong>, botón <strong>🌙</strong> OLED para apagar la pantalla inferior, foco exclusivo del mando arriba y actualizador APK integrado.</p>
+          <h3>Android &amp; AYN Thor (~2 ms decoder)</h3>
+          <p>Motor nativo <strong>SurfaceView + Qualcomm MediaCodec</strong> con parcheo SPS (<strong>~2,1 ms decoder</strong> a 1440p 60 FPS), <strong>Wi-Fi baja latencia</strong>, modo Juego y <strong>250 Hz</strong>. Incluye <strong>mando táctil Xbox superpuesto</strong> en 1 pantalla, edición dedicada <strong>Doble Pantalla AYN Thor</strong> (con botón 🌙 OLED y Métricas abajo) y actualizador APK integrado.</p>
         </article>
         <article class="card">
           <div class="card-icon">☁️</div>
@@ -635,9 +677,9 @@
       <div class="download-box" id="download">
         <div>
           <h2>Descarga xbportal v2.5.0</h2>
-          <p>Ejecuta el instalador <strong>xbportal-Setup-2.5.0.exe</strong> (~3,9 MB) para instalar o actualizar sin perder tu cuenta ni tus ajustes.</p>
+          <p>Elige tu plataforma: <strong>Windows (.exe, ~3,9 MB)</strong>, <strong>Android 1 Pantalla (.apk, ~5,9 MB)</strong> o <strong>AYN Thor Doble Pantalla (-dual.apk)</strong>. Todas actualizan sin perder tu sesión ni ajustes.</p>
           <div class="steps">
-            <span class="step-pill">1. Descarga el .exe (~3,9 MB)</span>
+            <span class="step-pill">1. Elige Windows o Android</span>
             <span class="step-pill">2. Instala xbportal v2.5.0</span>
             <span class="step-pill">3. Inicia sesión con Xbox</span>
             <span class="step-pill">4. Juega a 250 Hz en Rust</span>
