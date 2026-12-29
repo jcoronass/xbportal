@@ -4,7 +4,8 @@ Aplicación nativa en **Rust** todo-en-uno de **Xbox Remote Play** (WebRTC nativ
 
 - 🌐 **Web oficial:** https://jcoronass.github.io/xbportal/
 - ⬇️ **Windows (v2.5.0, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/latest
-- 📱 **Android / AYN Thor (v2.5.0, ~5,6 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-android-2.5.0.apk
-- 🔄 **Auto-actualizable:** tanto la versión Windows (`.exe`) como Android (`.apk`) detectan, descargan con progreso en vivo e instalan nuevas versiones desde GitHub Releases.
+- 📱 **Android — 1 Pantalla (v2.5.0, ~5,6 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-android-2.5.0.apk
+- 🎮 **AYN Thor — Doble Pantalla (v2.5.0, ~5,6 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.0/xbportal-android-2.5.0-dual.apk
+- 🔄 **Auto-actualizable:** Windows (`.exe`), Android 1 pantalla (`.apk`) y AYN Thor doble pantalla (`-dual.apk`) detectan, descargan con progreso en vivo e instalan automáticamente su propia edición desde GitHub Releases.
 
 > Este repositorio público aloja únicamente la web oficial y los lanzamientos compilados de **xbportal**.
