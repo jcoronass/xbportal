@@ -3,12 +3,16 @@
 Aplicación nativa en **Rust** todo-en-uno de **Xbox Remote Play** y **Xbox Cloud Gaming** para **Windows** (ROG Ally, Legion Go), **Android (móviles y portátiles)** y **AYN Thor (doble pantalla)**.
 
 - 🌐 **Web oficial:** https://jcoronass.github.io/xbportal/
-- ⬇️ **Windows (v2.5.3, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.3/xbportal-Setup-2.5.3.exe
-- 📱 **Android — 1 Pantalla (v2.5.3, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.3/xbportal-android-2.5.3.apk
-- 🎮 **AYN Thor — Doble Pantalla (v2.5.3, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.3/xbportal-android-2.5.3-dual.apk
+- ⬇️ **Windows (v2.5.4, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.4/xbportal-Setup-2.5.4.exe
+- 📱 **Android — 1 Pantalla (v2.5.4, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.4/xbportal-android-2.5.4.apk
+- 🎮 **AYN Thor — Doble Pantalla (v2.5.4, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.4/xbportal-android-2.5.4-dual.apk
 - 🔄 **Auto-actualizable:** tanto Windows (`.exe`) como Android 1 pantalla (`.apk`) y AYN Thor (`-dual.apk`) detectan, descargan con progreso en vivo e instalan automáticamente nuevas versiones desde GitHub Releases.
 
-### Novedades `v2.5.3` (Windows, Android y AYN Thor)
+### Novedades `v2.5.4` (Windows, Android y AYN Thor)
+- **WLAN Streaming Mode nativo (Windows):** desactiva automáticamente el escaneo Wi-Fi en segundo plano y el ahorro de energía durante el stream (`wlanapi.dll`), reduciendo hasta un **80%** los picos periódicos de latencia.
+- **Frame Pacing «Suave (Anti-tirones)» (Windows):** suavizador adaptativo a 1 frame que mantiene 0 ms extra en red limpia y absorbe micro-picos Wi-Fi sin saltos visibles.
+- **Imagen sin pixelación H.264 (Windows y Android):** el motor Rust descarta frames truncados o con pérdida RTP en lugar de alimentar macrobloques corruptos al decodificador, ignora paquetes antiguos reordenados y recupera un IDR limpio en `250 ms`.
+- **Gesto táctil horizontal en Inicio + foco verde centrado (todas las versiones):** desliza con el dedo a izquierda o derecha sobre el carrusel de tarjetas para cambiar de juego/consola, y foco ambiental `#centerNebula` centrado al milímetro.
 - **Shader GPU Cinema v2 (Windows):** Deband de doble radio tipo `mpv`/`madVR` activado en *Suave* por defecto en `Auto` y `Máxima calidad`, Auto-HDR con anclaje de negros profundos, Croma 4:4:4 bilateral 3×3 puro y dithering triangular 10-bit.
 - **Ayuda contextual en vivo + etiquetas unificadas:** barra explicativa en Ajustes y píldora flotante en el QAM al situarte sobre cualquier opción; corregido el bitrate en caliente al alternar perfiles (`Auto`, `Baja latencia`, `Máxima calidad`, `Personalizado`).
 - **Tour dedicado AYN Thor Doble Pantalla:** pasos adaptados a doble pantalla y apertura limpia en la pantalla superior para Tour y Novedades.
