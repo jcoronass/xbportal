@@ -3,16 +3,19 @@
 Aplicación nativa en **Rust** todo-en-uno de **Xbox Remote Play** y **Xbox Cloud Gaming** para **Windows** (ROG Ally, Legion Go), **Android (móviles y portátiles)** y **AYN Thor (doble pantalla)**.
 
 - 🌐 **Web oficial:** https://jcoronass.github.io/xbportal/
-- ⬇️ **Windows (v2.5.4, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.4/xbportal-Setup-2.5.4.exe
-- 📱 **Android — 1 Pantalla (v2.5.4, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.4/xbportal-android-2.5.4.apk
-- 🎮 **AYN Thor — Doble Pantalla (v2.5.4, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.4/xbportal-android-2.5.4-dual.apk
+- ⬇️ **Windows (v2.5.5, ~3,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.5/xbportal-Setup-2.5.5.exe
+- 📱 **Android — 1 Pantalla (v2.5.5, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.5/xbportal-android-2.5.5.apk
+- 🎮 **AYN Thor — Doble Pantalla (v2.5.5, ~5,9 MB):** https://github.com/jcoronass/xbportal/releases/download/v2.5.5/xbportal-android-2.5.5-dual.apk
 - 🔄 **Auto-actualizable:** tanto Windows (`.exe`) como Android 1 pantalla (`.apk`) y AYN Thor (`-dual.apk`) detectan, descargan con progreso en vivo e instalan automáticamente nuevas versiones desde GitHub Releases.
 
-### Novedades `v2.5.4` (Windows, Android y AYN Thor)
-- **WLAN Streaming Mode nativo (Windows):** desactiva automáticamente el escaneo Wi-Fi en segundo plano y el ahorro de energía durante el stream (`wlanapi.dll`), reduciendo hasta un **80%** los picos periódicos de latencia.
-- **Frame Pacing «Suave (Anti-tirones)» (Windows):** suavizador adaptativo a 1 frame que mantiene 0 ms extra en red limpia y absorbe micro-picos Wi-Fi sin saltos visibles.
-- **Imagen sin pixelación H.264 (Windows y Android):** el motor Rust descarta frames truncados o con pérdida RTP en lugar de alimentar macrobloques corruptos al decodificador, ignora paquetes antiguos reordenados y recupera un IDR limpio en `250 ms`.
-- **Gesto táctil horizontal en Inicio + foco verde centrado (todas las versiones):** desliza con el dedo a izquierda o derecha sobre el carrusel de tarjetas para cambiar de juego/consola, y foco ambiental `#centerNebula` centrado al milímetro.
+### Novedades `v2.5.5` (Windows, Android y AYN Thor)
+- **Transiciones limpias sin texto fantasma (todas las versiones):** ajustes LB/RB, menú rápido sobre partida, selector de orbes y vuelta de secciones ahora animan una sola capa sin superponer textos.
+- **Avisos flotantes arriba y `< 2 s`:** reubicados en la parte superior sin tapar controles, pie de ajustes ni portadas.
+- **Pings suaves con media móvil y gráfica de red completa:** cada indicador especifica qué mide (Router, Xbox, Sesión), y la gráfica ocupa el 100% del ancho con escala visible en ms y leyenda de colores (**Router · Xbox · Internet**).
+- **100% español y cabecera Cloud sincronizada:** estados de conexión (`Preparando sesión...`), textos propios por plataforma y categorías de Xbox Cloud traducidas; título y contador actualizados según el filtro activo (`Mis juegos comprados`, género, favoritos o búsqueda).
+- **Editor de mando táctil (Android 1 pantalla):** nueva opción en *Ajustes → Audio y Mando* para arrastrar cada botón donde quieras y ajustar la opacidad (`20%–100%`) en vivo.
+- **Gesto táctil horizontal en Inicio (Android):** corregida la actualización automática de assets UI (`BuildConfig.VERSION_NAME/CODE`) y reforzado el swipe horizontal en el carrusel de orbes.
+- **WLAN Streaming Mode + Frame Pacing «Suave» + Anti-pixelación H.264:** mantiene todas las mejoras de baja latencia y calidad de imagen.
 - **Shader GPU Cinema v2 (Windows):** Deband de doble radio tipo `mpv`/`madVR` activado en *Suave* por defecto en `Auto` y `Máxima calidad`, Auto-HDR con anclaje de negros profundos, Croma 4:4:4 bilateral 3×3 puro y dithering triangular 10-bit.
 - **Ayuda contextual en vivo + etiquetas unificadas:** barra explicativa en Ajustes y píldora flotante en el QAM al situarte sobre cualquier opción; corregido el bitrate en caliente al alternar perfiles (`Auto`, `Baja latencia`, `Máxima calidad`, `Personalizado`).
 - **Tour dedicado AYN Thor Doble Pantalla:** pasos adaptados a doble pantalla y apertura limpia en la pantalla superior para Tour y Novedades.
